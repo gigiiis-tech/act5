@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Alumno</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #fffafb;
+            margin: 0;
+            color: #352d29;
+        }
+        header {
+            background-color: #47301a;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(184, 151, 120, 0.08);
+            border: 1px solid #f3e9e2;
+        }
+        h2 {
+            margin-top: 0;
+            color: #b89778;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #635853;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #e0d0c6;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            background-color: #fffdfd;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #b89778;
+            background-color: #ffffff;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        .btn-cancelar {
+            background-color: #fff0f3; /* Rosa claro pastel */
+            color: #7a5c58;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-guardar {
+            background-color: #9fff5f; /* Verde lima medio pastel */
+            color: #335225;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-guardar:hover {
+            background-color: #9fff5f;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span><strong>Sistema Escolar</strong></span>
+        <span>Usuario: Giselle</span>
+    </header>
+
+    <div class="container">
+        <h2>Registrar Nuevo Alumno</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Matrícula:</label>
+                <input type="text" name="matricula" required placeholder="Ej. 658767">
+            </div>
+            <div class="form-group">
+                <label>Nombre(s):</label>
+                <input type="text" name="nombre" required placeholder="Nombre del alumno">
+            </div>
+            <div class="form-group">
+                <label>Apellidos:</label>
+                <input type="text" name="apellidos" required placeholder="Apellidos del alumno">
+            </div>
+            <div class="form-group">
+                <label>Fecha de Nacimiento:</label>
+                <input type="date" name="fecha_nacimiento" required>
+            </div>
+            <div class="form-group">
+                <label>Grupo:</label>
+                <select name="grupo_id" required>
+                    <option value="">-- Selecciona un grupo --</option>
+                    {% for grupo in grupos %}
+                    <option value="{{ grupo.id }}">{{ grupo.nombre }} (Semestre {{ grupo.semestre }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="btn-container">
+                <a href="{% url 'lista_alumnos' %}" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn-guardar">Guardar Alumno</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

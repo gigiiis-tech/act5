@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Alumnos</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #fffafb;
+            margin: 0;
+            color: #3e3835;
+        }
+        header {
+            background-color: #93d666;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(184, 151, 120, 0.08);
+            border: 1px solid #f3e9e2;
+        }
+        h2 {
+            margin-top: 0;
+            color: #47301a;
+            font-size: 26px;
+        }
+        .btn-nuevo {
+            background-color: #9fff5f;
+            color: #335225;
+            padding: 9px 18px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+        }
+        .btn-nuevo:hover {
+            background-color: #8ecf91;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #f5ede6;
+            font-size: 15px;
+        }
+        th {
+            background-color: #fff0f3;
+            color: #493432;
+            font-weight: bold;
+        }
+        .alert-success {
+            background-color: #e2f0d9;
+            color: #385723;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border: 1px solid #b7e1cd;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span><strong>Sistema Escolar</strong></span>
+        <span>Usuario: {{ request.user.username }} &nbsp;|&nbsp;
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" style="color: white; background:none; border:none; cursor:pointer; text-decoration: underline; font-family: inherit; font-size: inherit;">Cerrar sesión</button>
+        </form>
+        </span>
+    </header>
+
+    <div class="container">
+        <h2>Lista de Alumnos</h2>
+
+        {% if messages %}
+            {% for m in messages %}
+                <div class="alert-success">{{ m }}</div>
+            {% endfor %}
+        {% endif %}
+        <a href="{% url 'nuevo_alumno' %}" class="btn-nuevo">+ Nuevo alumno</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Grupo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alumno in alumnos %}
+                <tr>
+                    <td>{{ alumno.matricula }}</td>
+                    <td>{{ alumno.nombre }} {{ alumno.apellidos }}</td>
+                    <td>{{ alumno.grupo.nombre }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="text-align: center; color: #888; padding: 35px;">No hay alumnos registrados todavía. ¡Agrega el primero!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

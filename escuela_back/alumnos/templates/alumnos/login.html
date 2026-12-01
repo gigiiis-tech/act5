@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión - Sistema Escolar</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #fffafb; /* Fondo rosita sutil pastel */
+            margin: 0;
+            color: #3e3835;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #504133; /* Café claro AquaLink */
+            color: white;
+            padding: 16px 40px;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-card {
+            background: #ffffff; /* Blanco limpio */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(184, 151, 120, 0.12);
+            border: 1px solid #f3e9e2;
+            width: 100%;
+            max-width: 420px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #504133; /* Café claro */
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #635853;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0d0c6;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            background-color: #fffdfd;
+            font-size: 15px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3d352e;
+            background-color: #ffffff;
+        }
+        .btn-ingresar {
+            background-color: #a2e675; /* Verde lima medio pastel */
+            color: #2c4a3e;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+            font-family: inherit;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .btn-ingresar:hover {
+            background-color: #8ecf91;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #7a5c58;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span><strong>Control Escolar</strong></span>
+    </header>
+
+    <div class="main-container">
+        <div class="login-card">
+            <h2>Iniciar Sesión</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Nombre de usuario:</label>
+                    <input type="text" name="username" required placeholder="Ingresa tu usuario">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña:</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-ingresar">Entrar</button>
+            </form>
+            <div class="register-link">
+                <span style="color: #888;">¿No tienes cuenta?</span> <a href="#" style="color: #b89778; text-decoration: none; font-weight: bold;">Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
